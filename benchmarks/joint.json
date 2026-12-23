@@ -1,0 +1,266 @@
+{
+  "results": {
+    "2023": {
+      "races": 357,
+      "v2": {
+        "anyOrder": 1,
+        "exact": 0,
+        "winners": 72,
+        "meanHits": 2.36134,
+        "slots": 210,
+        "prefixes": [
+          72,
+          12,
+          2,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "anyOrder": 0,
+        "exact": 0,
+        "winners": 73,
+        "meanHits": 2.38655,
+        "slots": 220,
+        "prefixes": [
+          73,
+          15,
+          2,
+          0,
+          0
+        ]
+      },
+      "fixed": {
+        "anyOrder": 1,
+        "exact": 0,
+        "winners": 73,
+        "meanHits": 2.36134,
+        "slots": 199,
+        "prefixes": [
+          73,
+          16,
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    "2024": {
+      "races": 358,
+      "v2": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 74,
+        "meanHits": 2.3352,
+        "slots": 225,
+        "prefixes": [
+          74,
+          14,
+          2,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "anyOrder": 3,
+        "exact": 1,
+        "winners": 77,
+        "meanHits": 2.36313,
+        "slots": 227,
+        "prefixes": [
+          77,
+          12,
+          5,
+          1,
+          1
+        ]
+      },
+      "fixed": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 80,
+        "meanHits": 2.3352,
+        "slots": 226,
+        "prefixes": [
+          80,
+          12,
+          5,
+          0,
+          0
+        ]
+      }
+    },
+    "2025": {
+      "races": 350,
+      "v2": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 72,
+        "meanHits": 2.34571,
+        "slots": 188,
+        "prefixes": [
+          72,
+          13,
+          3,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 74,
+        "meanHits": 2.35714,
+        "slots": 208,
+        "prefixes": [
+          74,
+          15,
+          3,
+          1,
+          0
+        ]
+      },
+      "fixed": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 74,
+        "meanHits": 2.34571,
+        "slots": 195,
+        "prefixes": [
+          74,
+          15,
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    "2026": {
+      "races": 122,
+      "v2": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 27,
+        "meanHits": 2.63934,
+        "slots": 77,
+        "prefixes": [
+          27,
+          5,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "anyOrder": 0,
+        "exact": 0,
+        "winners": 22,
+        "meanHits": 2.52459,
+        "slots": 73,
+        "prefixes": [
+          22,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 21,
+        "meanHits": 2.63934,
+        "slots": 74,
+        "prefixes": [
+          21,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "total": {
+      "races": 1187,
+      "v2": {
+        "anyOrder": 9,
+        "exact": 0,
+        "winners": 245,
+        "meanHits": 2.37742,
+        "slots": 700,
+        "prefixes": [
+          245,
+          44,
+          7,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "anyOrder": 7,
+        "exact": 1,
+        "winners": 246,
+        "meanHits": 2.385,
+        "slots": 728,
+        "prefixes": [
+          246,
+          46,
+          10,
+          2,
+          1
+        ]
+      },
+      "fixed": {
+        "anyOrder": 9,
+        "exact": 0,
+        "winners": 248,
+        "meanHits": 2.37742,
+        "slots": 694,
+        "prefixes": [
+          248,
+          47,
+          11,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "anyOrderKeys": {
+    "joint": [
+      "2024-04-24_R1_C1",
+      "2024-06-03_R1_C4",
+      "2024-08-21_R1_C7",
+      "2025-01-13_R1_C2",
+      "2025-04-10_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4"
+    ],
+    "v2": [
+      "2023-12-17_R1_C4",
+      "2024-06-13_R1_C6",
+      "2024-09-09_R1_C4",
+      "2025-01-13_R1_C2",
+      "2025-06-03_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4",
+      "2026-03-02_R1_C1",
+      "2026-04-01_R1_C1"
+    ],
+    "fixed": [
+      "2023-12-17_R1_C4",
+      "2024-06-13_R1_C6",
+      "2024-09-09_R1_C4",
+      "2025-01-13_R1_C2",
+      "2025-06-03_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4",
+      "2026-03-02_R1_C1",
+      "2026-04-01_R1_C1"
+    ]
+  },
+  "exactKeys": [
+    "2024-06-03_R1_C4"
+  ],
+  "expectedExactUnderModel": 0.14596817212974383
+}
