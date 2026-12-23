@@ -1,0 +1,35 @@
+name: Field ranker audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/field-ranker]
+    paths: [challenger.py, quinte/history.py, experiment.txt, test_challenger.py, .github/workflows/field-ranker.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            experiment.txt
+            requirements.txt
+            training.txt
+      - run: pip install -r experiment.txt
+      - run: python -m unittest discover -s tests && python -m unittest test_challenger
+      - run: python -u challenger.py
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: field-ranker
+          path: cache/experiment/
+          if-no-files-found: error
