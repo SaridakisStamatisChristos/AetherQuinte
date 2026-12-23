@@ -1,0 +1,115 @@
+{
+  "revision": "66a287c42bb25fcc75ad331f9afe1488056413de",
+  "features": [
+    "latest",
+    "last three",
+    "form",
+    "wins",
+    "incidents",
+    "trend",
+    "experience",
+    "age",
+    "age squared",
+    "draw",
+    "career wins",
+    "career starts"
+  ],
+  "models": {
+    "gallop": [
+      0.3162348,
+      2.4331292,
+      4.0097944,
+      -3.6564392,
+      0.3621052,
+      -1.5766652,
+      0.109827,
+      0.2363604,
+      -0.2760216,
+      -0.0692977,
+      3.6355176,
+      0.6438771
+    ],
+    "trot": [
+      0.3121654,
+      2.5266971,
+      4.6255479,
+      -3.0434651,
+      2.461403,
+      -2.0988508,
+      -0.012743,
+      -0.8009507,
+      -0.2289397,
+      -1.1646599,
+      5.2418922,
+      -0.7046791
+    ]
+  },
+  "metrics": {
+    "2023-all": {
+      "winner": 0.19995,
+      "hits": 2.64839,
+      "randomHits": 2.26787,
+      "loss": 2.28595,
+      "randomLoss": 2.43828,
+      "races": 12383
+    },
+    "2023-quinte": {
+      "winner": 0.15686,
+      "hits": 2.20448,
+      "randomHits": 1.66888,
+      "loss": 2.55404,
+      "randomLoss": 2.71095,
+      "races": 357
+    },
+    "2024-all": {
+      "winner": 0.19426,
+      "hits": 2.62241,
+      "randomHits": 2.21558,
+      "loss": 2.31384,
+      "randomLoss": 2.46072,
+      "races": 12442
+    },
+    "2024-quinte": {
+      "winner": 0.17877,
+      "hits": 2.04469,
+      "randomHits": 1.64608,
+      "loss": 2.53096,
+      "randomLoss": 2.72344,
+      "races": 358
+    },
+    "2025-all": {
+      "winner": 0.1928,
+      "hits": 2.63002,
+      "randomHits": 2.21391,
+      "loss": 2.30761,
+      "randomLoss": 2.45912,
+      "races": 12360
+    },
+    "2025-quinte": {
+      "winner": 0.13143,
+      "hits": 2.06286,
+      "randomHits": 1.64761,
+      "loss": 2.60325,
+      "randomLoss": 2.72301,
+      "races": 350
+    },
+    "2026-all": {
+      "winner": 0.20891,
+      "hits": 2.63252,
+      "randomHits": 2.22152,
+      "loss": 2.28862,
+      "randomLoss": 2.45332,
+      "races": 3973
+    },
+    "2026-quinte": {
+      "winner": 0.14754,
+      "hits": 2.2541,
+      "randomHits": 1.67114,
+      "loss": 2.54603,
+      "randomLoss": 2.70922,
+      "races": 122
+    }
+  },
+  "races": 150502,
+  "runners": 1847370
+}

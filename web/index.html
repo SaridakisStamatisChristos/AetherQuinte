@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10382f">
+<title>AetherQuinte · French race forecasts</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><i>Q</i> AetherQuinte</strong>
+<a href="#audit">Performance ↓</a>
+</div></header>
+<main class="wrap">
+<div class="bar tools"><label>Race <select id="race" aria-label="Select race"></select></label>
+<button id="reload">↻ Refresh</button></div>
+<p id="alert" role="status">Loading race data…</p>
+<section id="card" hidden>
+<div class="hero">
+<div id="status"></div><h1 id="venue"></h1><p id="meta"></p>
+<div class="caption">Predicted order · first five</div><div id="picks"></div>
+</div>
+<div class="bar"><h2>Field rankings</h2><select id="sort" aria-label="Sort runners">
+<option value="win">Win chance</option><option value="number">Runner number</option>
+<option value="formRank">Form rank</option></select></div>
+<p id="source"></p>
+<table><thead><tr><th>Rank</th><th>No.</th><th>Win</th><th>Top 3</th><th>Top 5</th><th class="extra">Form</th><th class="extra">Market</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p id="evaluation"></p>
+</section>
+<section id="audit">
+<h2>Performance</h2><p id="forward"></p>
+<div class="bar"><h3>Historical test</h3><select id="sample" aria-label="Historical sample"><option value="quinte">Quinté+</option><option value="all">All races</option></select></div>
+<p>Form only · fitted through 2022. Hits count how many of the first five were selected, in any order.</p>
+<table><thead><tr><th>Year</th><th>Races</th><th>Winner</th><th>Hits / 5</th><th>Random hits</th></tr></thead><tbody id="metrics"></tbody></table>
+<details><summary>How the forecast works</summary>
+<p id="method"></p>
+<p>The market blend uses equal weights on log form strength and log inverse win odds when all runners have a price from the past hour. The blend has no historical validation here. Form and market ranks show where the two signals disagree.</p>
+<p>Each top-five probability includes all possible finishing orders under a Plackett–Luce model. These are estimates. Late scratches, disqualifications and race tactics can change outcomes. No profitability claim is made.</p>
+<p>Historical tests identify Quinté+ by payout records. Missing payouts, ties in the first five, incomplete results and very small fields can affect coverage. 2026 ends on May 5.</p>
+</details>
+</section>
+<footer>Paris time · <a href="https://www.pmu.fr/">PMU</a> · <a href="https://huggingface.co/datasets/annaelmoussa/horse-racing-france">Historical archive</a> · <a href="https://github.com/SaridakisStamatisChristos/AetherQuinte">Code &amp; methodology</a></footer>
+</main></body></html>
