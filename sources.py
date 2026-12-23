@@ -26,6 +26,7 @@ def inspect():
                         path = f"/R{meeting['numOfficiel']}/C{race['numOrdre']}"
                         runners = get(base + path + "/participants")["participants"]
                         print(len(runners), list(runners[0]), runners[0]["statut"])
+                        print("STATE",race["statut"], race["categorieStatut"],race["heureDepart"], list(runners[0].get("dernierRapportDirect", {})))
                         return
         except Exception as exc:
             print(service, exc)
@@ -40,3 +41,11 @@ if __name__ == "__main__":
             print(table["config_name"], [f["name"] for f in table["features"]])
     except Exception as exc:
         print(exc)
+    import pyarrow.parquet as pq
+    for table in ("courses","participants","rapports"):
+        url = f"https://huggingface.co/datasets/annaelmoussa/horse-racing-france/resolve/{info['sha']}/data/parquet/{table}-0000.parquet"
+        urllib.request.urlretrieve(url, "sample.parquet")
+        data = pq.ParquetFile("sample.parquet")
+        print("SCHEMA",table,data.schema_arrow.names)
+        row = next(data.iter_batches(batch_size=1)).to_pylist()[0]
+        print("TYPES", {k:str(v)[:60] for k,v in row.items() if k in ('ordreArrivee','statut','date','musique','typePari','pari','dernierRapportDirect','discipline')})
