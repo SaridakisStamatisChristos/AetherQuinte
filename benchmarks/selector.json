@@ -1,0 +1,164 @@
+{
+  "results": {
+    "2023": {
+      "races": 357,
+      "identical": 69,
+      "v2": {
+        "anyOrder": 1,
+        "exact": 0,
+        "winners": 72,
+        "meanHits": 2.36134,
+        "selectedWhenDifferent": 248
+      },
+      "v3": {
+        "anyOrder": 0,
+        "exact": 0,
+        "winners": 73,
+        "meanHits": 2.38655,
+        "selectedWhenDifferent": 40
+      },
+      "selector": {
+        "anyOrder": 1,
+        "exact": 0,
+        "winners": 76,
+        "meanHits": 2.37535
+      }
+    },
+    "2024": {
+      "races": 358,
+      "identical": 68,
+      "v2": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 74,
+        "meanHits": 2.3352,
+        "selectedWhenDifferent": 245
+      },
+      "v3": {
+        "anyOrder": 3,
+        "exact": 1,
+        "winners": 77,
+        "meanHits": 2.36313,
+        "selectedWhenDifferent": 45
+      },
+      "selector": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 75,
+        "meanHits": 2.32682
+      }
+    },
+    "2025": {
+      "races": 350,
+      "identical": 76,
+      "v2": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 72,
+        "meanHits": 2.34571,
+        "selectedWhenDifferent": 238
+      },
+      "v3": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 74,
+        "meanHits": 2.35714,
+        "selectedWhenDifferent": 36
+      },
+      "selector": {
+        "anyOrder": 4,
+        "exact": 0,
+        "winners": 69,
+        "meanHits": 2.34571
+      }
+    },
+    "2026": {
+      "races": 122,
+      "identical": 18,
+      "v2": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 27,
+        "meanHits": 2.63934,
+        "selectedWhenDifferent": 90
+      },
+      "v3": {
+        "anyOrder": 0,
+        "exact": 0,
+        "winners": 22,
+        "meanHits": 2.52459,
+        "selectedWhenDifferent": 14
+      },
+      "selector": {
+        "anyOrder": 2,
+        "exact": 0,
+        "winners": 25,
+        "meanHits": 2.63934
+      }
+    },
+    "total": {
+      "races": 1187,
+      "identical": 231,
+      "v2": {
+        "anyOrder": 9,
+        "exact": 0,
+        "winners": 245,
+        "meanHits": 2.37742,
+        "selectedWhenDifferent": 821
+      },
+      "v3": {
+        "anyOrder": 7,
+        "exact": 1,
+        "winners": 246,
+        "meanHits": 2.385,
+        "selectedWhenDifferent": 135
+      },
+      "selector": {
+        "anyOrder": 9,
+        "exact": 0,
+        "winners": 245,
+        "meanHits": 2.37911
+      }
+    }
+  },
+  "anyOrderKeys": {
+    "v2": [
+      "2023-12-17_R1_C4",
+      "2024-06-13_R1_C6",
+      "2024-09-09_R1_C4",
+      "2025-01-13_R1_C2",
+      "2025-06-03_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4",
+      "2026-03-02_R1_C1",
+      "2026-04-01_R1_C1"
+    ],
+    "v3": [
+      "2024-04-24_R1_C1",
+      "2024-06-03_R1_C4",
+      "2024-08-21_R1_C7",
+      "2025-01-13_R1_C2",
+      "2025-04-10_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4"
+    ],
+    "selector": [
+      "2023-12-17_R1_C4",
+      "2024-06-13_R1_C6",
+      "2024-09-09_R1_C4",
+      "2025-01-13_R1_C2",
+      "2025-06-03_R1_C1",
+      "2025-08-14_R1_C8",
+      "2025-11-01_R1_C4",
+      "2026-03-02_R1_C1",
+      "2026-04-01_R1_C1"
+    ]
+  },
+  "exactKeys": {
+    "v2": [],
+    "v3": [
+      "2024-06-03_R1_C4"
+    ],
+    "selector": []
+  }
+}
