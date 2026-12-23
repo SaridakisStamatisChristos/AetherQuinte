@@ -1,0 +1,66 @@
+{
+  "races": 1187,
+  "random": 9.301770533388165,
+  "results": {
+    "selector": {
+      "distribution": [
+        3,
+        44,
+        245,
+        469,
+        337,
+        89
+      ],
+      "mean": 3.1457455770850884,
+      "allFive": 89,
+      "relative": 1,
+      "exact": 0,
+      "original": 9
+    },
+    "v2": {
+      "distribution": [
+        3,
+        42,
+        246,
+        469,
+        338,
+        89
+      ],
+      "mean": 3.1491154170176916,
+      "allFive": 89,
+      "relative": 1,
+      "exact": 0,
+      "original": 9
+    },
+    "v3": {
+      "distribution": [
+        3,
+        45,
+        250,
+        479,
+        317,
+        93
+      ],
+      "mean": 3.129738837405223,
+      "allFive": 93,
+      "relative": 2,
+      "exact": 1,
+      "original": 7
+    },
+    "v5": {
+      "distribution": [
+        5,
+        50,
+        246,
+        461,
+        331,
+        94
+      ],
+      "mean": 3.1331086773378263,
+      "allFive": 94,
+      "relative": 2,
+      "exact": 0,
+      "original": 8
+    }
+  }
+}
