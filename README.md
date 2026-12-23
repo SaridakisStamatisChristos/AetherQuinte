@@ -36,7 +36,8 @@ For the optional browser check, install playwright and Chrome, then run
    Missing numbers, unexpected statuses, field-size mismatches and finished races
    cannot produce a new forecast. Rejected updates retain the previous snapshot.
 3. Two regularized conditional logits compare runners within a race. Form features
-   include recency, career statistics, age and starting position. A complete
+   include recency, career statistics, earnings, driver and trainer ratings, age
+   and starting position. A complete
    set of timestamped win prices within the last hour enables an experimental
    50/50 logarithmic pool with normalized inverse prices. Otherwise only form is used.
    Same odds for multiple horses can produce tied market ranks.
@@ -81,8 +82,16 @@ Re-running on an unchanged archive provides no new observations.
   eligible archive after evaluation. Historical runner attributes are assumed to be
   pre-race records. Independent point-in-time provenance has not been established.
 - The random reference for top-five overlap is 25 divided by field size.
-  The historical tests have no time-matched price baseline. Results do not
-  demonstrate an edge over the market or profitability.
+  The archive has final dividends but no pre-race prices, so there is no
+  time-matched price baseline.
+- Driver and trainer ratings compare past wins with 1/n per start. Training uses
+  strictly earlier days. Each test year uses a table frozen on 31 December before it.
+  The live table is frozen at the archive's last day and ages until the next fit.
+- The payout replay stakes one line per race on the model's five, plus a win bet on
+  the first pick, at published dividends. It ignores the bettor's effect on the pool.
+  From 2023 to 5 May 2026 the Quinté+ line returned -63.5% over 1,187 races and the
+  win bet -21.5%. Over all 41,114 priced races the win bet returned -11.9%.
+  roiWithoutBest drops the single best race. The model is not profitable.
 - Forward evaluation compares market, form and blend only on paired observations
   with usable prices. Winner log loss is minus the natural log of the probability
   assigned to the eventual winner. Hits ignore order. Exact matches require order.

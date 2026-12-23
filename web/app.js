@@ -23,7 +23,11 @@ function audit() {
     }
   }
   put("method", "The production models use "+data.training.toLocaleString()+
-    " races across two groups, trot and gallop. A conditional logit model compares recent finishes, incidents, career record, age and draw within each field.");
+    " races across two groups, trot and gallop. A conditional logit model compares recent finishes, incidents, career record, earnings, driver, trainer, age and draw within each field.");
+  const p = data.payout;
+  put("payout", p ? "Replayed on published dividends for "+p.quinteTicket.races.toLocaleString()+
+    " Quinté+ races since 2023, one line per race on these five returned "+pct(p.quinteTicket.roi)+
+    ". A win bet on the first pick returned "+pct(p.quinteWin.roi)+"." : "");
   const done = data.history.filter(x => x.evaluation);
   const paired = done.map(x=>x.evaluation).filter(e=>e.marketWin && e.formWin);
   el("comparison").hidden = !paired.length;

@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .features import NAMES, TROT, features, matrix
+from .features import NAMES, TROT, features, matrix, person
 from .probability import podium
 
 
@@ -38,8 +38,12 @@ def forecast(card, field, model, now):
         raise ValueError("Feature version mismatch")
     runners = active(field, race["nombreDeclaresPartants"])
     group = "trot" if card["discipline"] in TROT else "gallop"
+    drivers, trainers = (model["connections"][k] for k in ("driver", "trainer"))
     x = matrix([features(p.get("musique"), p.get("age"), p.get("placeCorde"),
-                         p.get("nombreCourses"), p.get("nombreVictoires")) for p in runners])
+                         p.get("nombreCourses"), p.get("nombreVictoires"), p.get("nombrePlaces"),
+                         (p.get("gainsParticipant") or {}).get("gainsCarriere"),
+                         drivers.get(person(p.get("driver")), 0),
+                         trainers.get(person(p.get("entraineur")), 0)) for p in runners])
     effects = (x - x.mean(axis=0)) * model["models"][group]
     form = effects.sum(axis=1)
     prices = [odds(p, now) for p in runners]
@@ -65,7 +69,7 @@ def forecast(card, field, model, now):
                          marketRank=int((np.array(prices) < prices[i]).sum()+1) if blend else None))
     result = {k:v for k,v in card.items() if k not in {"race", "url"}}
     return dict(result, captured=now.isoformat(), rows=rows, blend=blend,
-                model=model["revision"][:10], withdrawn=len(field)-len(rows))
+                model=f"{model['version']}-{model['revision'][:10]}", withdrawn=len(field)-len(rows))
 
 
 def settle(snapshot, card):
