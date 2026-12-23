@@ -1,0 +1,34 @@
+name: Race selectivity audit
+on:
+  push:
+    branches: [research/race-selectivity]
+    paths: [selectivity.py, forward_v6.py, quinte/selectivity.py, test_v6.py, .github/workflows/selectivity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r experiment.txt
+      - run: python -m unittest discover -s tests && python -m unittest test_v6
+      - if: github.event_name == 'workflow_dispatch'
+        run: |
+          python payout.py
+          python verify_payout.py
+          python selectivity.py
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: selectivity
+          path: benchmarks/v6-*
