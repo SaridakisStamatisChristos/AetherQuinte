@@ -47,6 +47,11 @@ def forecast(card, field, model, now):
     # A geometric pool preserves the relative direction of both signals.
     score = .5 * (form - np.log(prices)) if blend else form
     probabilities = podium(np.exp(score-score.max()))
+    form_p = np.exp(form - form.max())
+    form_p /= form_p.sum()
+    if blend:
+        market_p = 1 / np.array(prices)
+        market_p /= market_p.sum()
     rows = []
     for i in np.argsort(-score, kind="stable"):
         strongest = int(np.abs(effects[i]).argmax())
@@ -54,6 +59,8 @@ def forecast(card, field, model, now):
                          win=float(probabilities[i, 0]), top3=float(probabilities[i, 1]),
                          top5=float(probabilities[i, 2]), factor=NAMES[strongest],
                          effect=float(effects[i, strongest]),
+                         formWin=float(form_p[i]),
+                         marketWin=float(market_p[i]) if blend else None,
                          formRank=int((form > form[i]).sum()+1),
                          marketRank=int((np.array(prices) < prices[i]).sum()+1) if blend else None))
     result = {k:v for k,v in card.items() if k not in {"race", "url"}}
@@ -77,3 +84,12 @@ def settle(snapshot, card):
     snapshot["evaluation"] = dict(hits=len(set(actual) & set(numbers[:5])),
                                   winner=numbers[0] == actual[0], exact=numbers[:5] == actual,
                                   logLoss=-math.log(snapshot["rows"][numbers.index(actual[0])]["win"]))
+
+    rows = snapshot["rows"]
+    for key in ("formWin", "marketWin"):
+        if all(r.get(key) for r in rows):
+            ranked = sorted(rows, key=lambda r: (-r[key], r["number"]))
+            winner = next(r for r in ranked if r["number"] == actual[0])
+            snapshot["evaluation"][key] = dict(
+                hits=len(set(actual) & {r["number"] for r in ranked[:5]}),
+                logLoss=-math.log(winner[key]))

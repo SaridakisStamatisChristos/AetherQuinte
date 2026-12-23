@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           cache: pip
@@ -34,8 +34,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           cache: pip
@@ -49,6 +49,12 @@ jobs:
             echo "PREVIOUS=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
           fi
       - run: python -m quinte.update
+      - name: Check mobile and desktop dashboard
+        if: github.event_name != 'schedule'
+        run: |
+          pip install playwright
+          python -m http.server 8020 --bind 127.0.0.1 --directory web &
+          python smoke.py http://127.0.0.1:8020/
       - name: Save ledger without touching main
         run: |
           git config user.name "github-actions[bot]"
@@ -57,7 +63,7 @@ jobs:
           tree=$(printf '100644 blob %s\tdata.json\n' "$blob" | git mktree)
           commit=$(git commit-tree "$tree" ${PREVIOUS:+-p "$PREVIOUS"} -m "Update forecast ledger")
           git push origin "$commit:refs/heads/forecasts"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: web
   deploy:
@@ -72,4 +78,4 @@ jobs:
     timeout-minutes: 8
     steps:
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

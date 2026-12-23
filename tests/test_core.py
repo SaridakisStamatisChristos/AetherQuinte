@@ -71,6 +71,8 @@ class Pipeline(unittest.TestCase):
         after = self.now + timedelta(hours=1)
         scored = update([snapshot], MODEL, lambda:after, self.get)["history"][0]
         self.assertTrue(scored["evaluation"]["exact"])
+        self.assertEqual(scored["evaluation"]["marketWin"]["hits"], 5)
+        self.assertAlmostEqual(sum(r["formWin"] for r in snapshot["rows"]), 1)
         self.assertEqual(scored["captured"], self.now.isoformat())
         self.assertEqual(update([], MODEL, lambda:after, self.get)["history"], [])
 

@@ -25,6 +25,15 @@ function audit() {
   put("method", "The production models use "+data.training.toLocaleString()+
     " races across two groups, trot and gallop. A conditional logit model compares recent finishes, incidents, career record, age and draw within each field.");
   const done = data.history.filter(x => x.evaluation);
+  const paired = done.map(x=>x.evaluation).filter(e=>e.marketWin && e.formWin);
+  el("comparison").hidden = !paired.length;
+  put("paired","");
+  if (paired.length) {
+    for (const [label, key] of [["Blend",null],["Form","formWin"],["Market","marketWin"]]) {
+      const mean = name => paired.reduce((s,e)=>s+(key ? e[key] : e)[name],0)/paired.length;
+      row("paired",[label,paired.length,mean("hits").toFixed(2),mean("logLoss").toFixed(3)]);
+    }
+  }
   put("forward", done.length ? "Scored forecasts · "+done.length+
     " races · "+(done.reduce((a,x)=>a+x.evaluation.hits,0)/done.length).toFixed(2)+
     " hits per race. The most recent saved forecast before each start is scored." :

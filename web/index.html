@@ -29,6 +29,9 @@
 </section>
 <section id="audit">
 <h2>Performance</h2><p id="forward"></p>
+<div id="comparison" hidden>
+<table><thead><tr><th>Signal</th><th>Paired races</th><th>Hits / 5</th><th>Log loss</th></tr></thead><tbody id="paired"></tbody></table>
+<p>Same races and cutoffs for each signal. Lower winner log loss is better.</p></div>
 <div class="bar"><h3>Historical test</h3><select id="sample" aria-label="Historical sample"><option value="quinte">Quinté+</option><option value="all">All races</option></select></div>
 <p>Form only · fitted through 2022. Hits count how many of the first five were selected, in any order.</p>
 <table><thead><tr><th>Year</th><th>Races</th><th>Winner</th><th>Hits / 5</th><th>Random hits</th></tr></thead><tbody id="metrics"></tbody></table>
