@@ -40,7 +40,7 @@ def update(history, model, clock=lambda: datetime.now(PARIS), get=fetch):
                 issues.append(f"{key} refresh failed")
     return dict(updated=clock().isoformat(), issues=issues,
                 history=sorted(entries.values(), key=lambda e:e["start"], reverse=True),
-                metrics=model["metrics"], training=model["races"])
+                metrics=model["metrics"], training=model["races"], payout=model["payout"])
 
 
 if __name__ == "__main__":
