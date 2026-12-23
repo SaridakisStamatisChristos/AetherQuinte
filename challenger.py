@@ -25,10 +25,10 @@ def prepare(d):
     return build(f)
 
 
-def ensemble(d, x, directory):
+def ensemble(d, x, directory, *, cutoff=2022):
     """Fixed weights. Membership determines the five, ordinal scores order them."""
-    train = d.year.le(2022)
-    holdout = d.year.between(2023, 2026) & d.quinte
+    train = d.year.le(cutoff)
+    holdout = d.year.between(cutoff+1, 2026) & d.quinte
     target = d.loc[train, "ranked"].to_numpy()
     lengths = groups(d[train])[1]
     test = d[holdout].reset_index(drop=True)
